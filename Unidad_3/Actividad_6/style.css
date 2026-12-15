@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Design System y Layout Adaptable - Sistema de Rescate y Adopcion Animal
+   Actividad 6: Implementacion de Diseno Adaptable y Layout (CSS3 Puro)
+   ========================================================================== */
+
+:root {
+  /* Paleta corporativa del sistema de rescate */
+  --color-primario: #1b6ca8;
+  --color-primario-oscuro: #134f7c;
+  --color-secundario: #f4a261;
+  --color-secundario-oscuro: #d9823b;
+
+  /* Estados semanticos (exito, error y advertencia) */
+  --color-exito: #2a9d8f;
+  --color-error: #d62828;
+  --color-advertencia: #e9c46a;
+
+  /* Superficies, textos y bordes */
+  --color-fondo: #f4f7fa;
+  --color-superficie: #ffffff;
+  --color-texto: #1e293b;
+  --color-texto-suave: #64748b;
+  --color-borde: #cbd5e1;
+
+  /* Tipografia, bordes, sombras y transiciones */
+  --fuente-base: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --radio-borde: 8px;
+  --radio-etiqueta: 999px;
+  --sombra-tarjeta: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --transicion-ui: all 0.25s ease;
+}
+
+/* Configuracion general del modelo de cajas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fuente-base);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Encabezado y navegacion flexible (Flexbox) */
+.encabezado-ui {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  padding: 20px 0;
+}
+
+.encabezado-ui h1 {
+  margin: 0 0 6px 0;
+  font-size: 1.75rem;
+  color: var(--color-primario-oscuro);
+}
+
+.encabezado-ui p {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.navegacion-principal {
+  background-color: var(--color-primario-oscuro);
+  margin-bottom: 24px;
+}
+
+.navegacion-principal ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.navegacion-principal a {
+  display: block;
+  padding: 12px 16px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transicion-ui);
+}
+
+.navegacion-principal a:hover,
+.navegacion-principal a:focus,
+.navegacion-principal a.activo {
+  background-color: var(--color-primario);
+  outline: none;
+}
+
+/* Secciones del Design System y Dashboard */
+.seccion-ui {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.seccion-ui h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--color-fondo);
+  padding-bottom: 8px;
+}
+
+/* Componente: Botones */
+.grupo-componentes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  transition: var(--transicion-ui);
+}
+
+.btn:focus,
+.btn:focus-visible {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 2px;
+}
+
+.btn-primario {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--color-primario-oscuro);
+}
+
+.btn-secundario {
+  background-color: var(--color-secundario);
+  color: var(--color-texto);
+}
+
+.btn-secundario:hover {
+  background-color: var(--color-secundario-oscuro);
+  color: #ffffff;
+}
+
+.btn-peligro {
+  background-color: var(--color-error);
+  color: #ffffff;
+}
+
+.btn-peligro:hover {
+  background-color: #a81c1c;
+}
+
+/* Componente: Etiquetas de urgencia / estado (Badges) */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: var(--radio-etiqueta);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.badge-alta {
+  background-color: #fde8e8;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+.badge-media {
+  background-color: #fef6d8;
+  color: #8a6100;
+  border: 1px solid var(--color-advertencia);
+}
+
+.badge-baja {
+  background-color: #e3f8f5;
+  color: #16655c;
+  border: 1px solid var(--color-exito);
+}
+
+/* Componente: Tarjetas (Cards) con CSS Grid fluido */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card-animal {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-tarjeta);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: var(--transicion-ui);
+}
+
+.card-animal:hover {
+  transform: translateY(-3px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-titulo {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.card-texto {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: 0.92rem;
+}
+
+/* Componente: Formularios (input, select y fieldset) */
+.formulario-ui {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo-grupo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-grupo label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.campo-control {
+  width: 100%;
+  max-width: 640px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  transition: var(--transicion-ui);
+}
+
+.campo-control:hover {
+  border-color: var(--color-primario);
+}
+
+.campo-control:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(27, 108, 168, 0.22);
+}
+
+.fieldset-ui {
+  width: 100%;
+  max-width: 640px;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 14px 16px;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.opcion-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Tabla de rescates */
+.tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla-rescates {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-superficie);
+}
+
+.tabla-rescates th,
+.tabla-rescates td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-rescates th {
+  background-color: var(--color-fondo);
+  font-weight: 700;
+}
+
+/* Pie de pagina */
+.pie-pagina {
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  padding: 18px 0;
+  margin-top: 24px;
+  color: var(--color-texto-suave);
+}
+
+.pie-pagina p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Media Queries: Tablets (768px - 1024px) y Moviles (< 768px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .grid-cards {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .encabezado-ui h1 {
+    font-size: 1.4rem;
+  }
+
+  /* Menu de navegacion vertical en pantallas menores a 768px */
+  .navegacion-principal ul {
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+  }
+
+  .navegacion-principal li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .navegacion-principal li:last-child {
+    border-bottom: none;
+  }
+
+  .navegacion-principal a {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .seccion-ui {
+    padding: 16px;
+  }
+
+  .grid-cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Formularios, controles y botones al 100% del ancho sin scroll horizontal */
+  .campo-control,
+  .fieldset-ui {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .grupo-componentes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  /* Tabla adaptable sin desbordamiento horizontal en moviles */
+  .tabla-rescates th,
+  .tabla-rescates td {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+}
