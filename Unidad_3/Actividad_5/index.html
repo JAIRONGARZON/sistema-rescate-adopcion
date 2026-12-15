@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Rescate y Adopción Animal - UI Kit (Actividad 5)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="encabezado-ui">
+        <div class="contenedor">
+            <h1>Sistema de Rescate y Adopción Animal</h1>
+            <p>Librería de componentes visuales reutilizables (UI Kit) — Desarrollo de Sistemas Informáticos</p>
+        </div>
+    </header>
+
+    <nav class="navegacion-principal">
+        <ul class="contenedor">
+            <li><a href="index.html" class="activo">Inicio y UI Kit</a></li>
+            <li><a href="reportar.html">Reportar animal</a></li>
+            <li><a href="rescates.html">Lista de rescates</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor">
+        <section class="seccion-ui">
+            <h2>Panel principal del refugio</h2>
+            <p>Este sistema permite registrar animales rescatados, consultar casos activos y reutilizar componentes visuales consistentes en toda la plataforma.</p>
+
+            <div class="grid-cards">
+                <article class="card-animal">
+                    <div class="card-header">
+                        <h3 class="card-titulo">Registro de animales</h3>
+                        <span class="badge badge-baja">Activo</span>
+                    </div>
+                    <p class="card-texto">Permite ingresar información de los animales que necesitan ayuda o valoración veterinaria.</p>
+                    <div class="grupo-componentes">
+                        <a href="reportar.html" class="btn btn-primario">Ir a reportar</a>
+                    </div>
+                </article>
+
+                <article class="card-animal">
+                    <div class="card-header">
+                        <h3 class="card-titulo">Consulta de rescates</h3>
+                        <span class="badge badge-media">Seguimiento</span>
+                    </div>
+                    <p class="card-texto">Permite revisar los casos registrados y el nivel de urgencia de cada animal.</p>
+                    <div class="grupo-componentes">
+                        <a href="rescates.html" class="btn btn-secundario">Ver rescates</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion-ui">
+            <h2>Componentes UI — Botones</h2>
+            <p>Estilos de botones con estados interactivos (<code>:hover</code> y <code>:focus</code>).</p>
+            <div class="grupo-componentes">
+                <button type="button" class="btn btn-primario">Botón Primario</button>
+                <button type="button" class="btn btn-secundario">Botón Secundario</button>
+                <button type="button" class="btn btn-peligro">Botón Peligro</button>
+            </div>
+        </section>
+
+        <section class="seccion-ui">
+            <h2>Componentes UI — Etiquetas de Urgencia (Badges)</h2>
+            <div class="grupo-componentes">
+                <span class="badge badge-alta">Urgencia Alta</span>
+                <span class="badge badge-media">Urgencia Media</span>
+                <span class="badge badge-baja">Urgencia Baja</span>
+            </div>
+        </section>
+
+        <section class="seccion-ui">
+            <h2>Componentes UI — Campos de Formulario (Input y Select)</h2>
+            <form class="formulario-ui" onsubmit="return false;">
+                <div class="campo-grupo">
+                    <label for="demo-nombre">Nombre o referencia del animal</label>
+                    <input type="text" id="demo-nombre" class="campo-control" placeholder="Ej. Perro mestizo en sector centro">
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="demo-urgencia">Nivel de urgencia</label>
+                    <select id="demo-urgencia" class="campo-control">
+                        <option value="">Seleccione una opción</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <section class="seccion-ui">
+            <h2>Componentes UI — Tarjetas de Casos (Cards)</h2>
+            <div class="grid-cards">
+                <article class="card-animal">
+                    <div class="card-header">
+                        <h3 class="card-titulo">Firulais — Canino</h3>
+                        <span class="badge badge-alta">Alta</span>
+                    </div>
+                    <p class="card-texto">Perro encontrado en la calle y necesita atención veterinaria inmediata.</p>
+                    <div class="grupo-componentes">
+                        <button type="button" class="btn btn-primario">Ver detalle</button>
+                        <button type="button" class="btn btn-peligro">Emergencia</button>
+                    </div>
+                </article>
+
+                <article class="card-animal">
+                    <div class="card-header">
+                        <h3 class="card-titulo">Michi — Felino</h3>
+                        <span class="badge badge-media">Media</span>
+                    </div>
+                    <p class="card-texto">Gato rescatado que requiere control y alimentación temporal.</p>
+                    <div class="grupo-componentes">
+                        <button type="button" class="btn btn-secundario">Asignar hogar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>Actividad 5 — Desarrollo de Sistemas Informáticos</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Rescates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="encabezado-ui">
+        <div class="contenedor">
+            <h1>Lista de animales rescatados</h1>
+            <p>Consulta los casos de rescate registrados.</p>
+        </div>
+    </header>
+
+    <nav class="navegacion-principal">
+        <ul class="contenedor">
+            <li><a href="index.html">Inicio y UI Kit</a></li>
+            <li><a href="reportar.html">Reportar animal</a></li>
+            <li><a href="rescates.html" class="activo">Lista de rescates</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor">
+        <section class="seccion-ui">
+            <h2>Casos de rescate</h2>
+            <div class="tabla-responsive">
+                <table class="tabla-rescates">
+                    <thead>
+                        <tr>
+                            <th>N.°</th>
+                            <th>Nombre provisional</th>
+                            <th>Categoría</th>
+                            <th>Urgencia</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Firulais</td>
+                            <td>Perros</td>
+                            <td><span class="badge badge-alta">Alta</span></td>
+                            <td>Perro encontrado en la calle y necesita atención.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Michi</td>
+                            <td>Gatos</td>
+                            <td><span class="badge badge-media">Media</span></td>
+                            <td>Gato rescatado que necesita cuidados.</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Animal silvestre</td>
+                            <td>Fauna Silvestre</td>
+                            <td><span class="badge badge-baja">Baja</span></td>
+                            <td>Animal encontrado y pendiente de evaluación.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p>Actividad 5 — Desarrollo de Sistemas Informáticos</p>
+        </div>
+    </footer>
+</body>
+</html>
